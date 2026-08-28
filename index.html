@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>测测你属于环院哪颗星</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="starfield"></div>
+<div class="page active" id="page-start">
+  <div class="planet-orbit">
+    <div class="planet-core"></div>
+    <div class="planet"></div><div class="planet"></div><div class="planet"></div>
+    <div class="planet"></div><div class="planet"></div><div class="planet"></div><div class="planet"></div>
+  </div>
+  <h1 class="main-title">测测你属于<br>环院哪颗星</h1>
+  <p class="sub-title">环院七部 · 心动信号</p>
+  <p class="hint-text">你的频率，环院接收到了</p>
+  <button class="btn btn-primary" onclick="goPage('page-rule')">接收心动信号</button>
+</div>
+<div class="page" id="page-rule">
+  <div class="rule-card">
+    <p>过去七天，七个部门</p>
+    <p>向你发射了 <span class="highlight">7</span> 种心动信号</p>
+    <p>共 <span class="highlight">10</span> 道题，约 <span class="highlight">40</span> 秒</p>
+    <div class="rule-dims">
+      <span class="rule-dim">性格特质</span>
+      <span class="rule-dim">处事方式</span>
+      <span class="rule-dim">技能擅长</span>
+      <span class="rule-dim">社交偏好</span>
+      <span class="rule-dim">价值取向</span>
+    </div>
+    <p>找到与你频率共振的那颗星</p>
+    <p class="tip">前7题为单选，后3题为多选<br>凭第一直觉选择即可，没有标准答案</p>
+  </div>
+  <button class="btn btn-primary" onclick="startQuiz()">开始测试</button>
+</div>
+<div class="page" id="page-quiz">
+  <div class="quiz-container">
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="question-header">
+      <span class="question-num" id="questionNum">第 1 / 10 题</span>
+      <span class="question-type single" id="questionType">单选</span>
+    </div>
+    <h2 class="question-text" id="questionText"></h2>
+    <div class="options" id="optionsContainer"></div>
+    <div class="quiz-nav">
+      <button class="nav-btn" id="prevBtn" onclick="prevQuestion()" disabled>上一题</button>
+      <button class="nav-btn primary" id="nextBtn" onclick="nextQuestion()" style="display:none;">下一题</button>
+    </div>
+  </div>
+</div>
+<div class="page" id="page-loading">
+  <div class="loading-wrap">
+    <div class="loading-planets">
+      <div class="loading-planet"></div><div class="loading-planet"></div><div class="loading-planet"></div>
+      <div class="loading-planet"></div><div class="loading-planet"></div><div class="loading-planet"></div><div class="loading-planet"></div>
+    </div>
+    <p class="loading-text">正在解析你的频率信号…</p>
+    <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+  </div>
+</div>
+<div class="page" id="page-result">
+  <div class="result-scroll">
+    <div class="poster-wrap">
+      <img id="resultPoster" src="" alt="部门招新海报">
+    </div>
+    <p class="match-label">你的第一适配部门</p>
+    <div class="match-percent-row">
+      <span class="num" id="matchPercent">98</span><span class="unit">%</span>
+    </div>
+    <div class="result-info-card">
+      <p class="info-title">为什么是你</p>
+      <p class="info-text" id="resultAnalysis"></p>
+      <div class="info-divider"></div>
+      <p class="second-dept-row" id="secondDept"></p>
+    </div>
+    <button class="result-restart-btn" id="resultRestartBtn" onclick="restart()">重新测试</button>
+    <p class="share-tip">截图保存海报，分享给同学一起测</p>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
